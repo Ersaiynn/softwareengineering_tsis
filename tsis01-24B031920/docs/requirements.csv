@@ -1,1 +1,34 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,Visitor can switch website language between Kazakh Russian and English on every main page,high,1
+FR-02,FR,,Website displays personal introduction and academic profile at KBTU,high,1
+FR-03,FR,,Website displays chronological education history including KBTU major and previous high school,high,1
+FR-04,FR,,Website displays completed university subjects and key technical skills,high,1
+FR-05,FR,,Website displays technical projects with interactive category filtering by tech stack,high,1
+FR-06,FR,,Website displays extracurricular activities hobbies and verified achievements,medium,2
+FR-07,FR,,Website displays short-term and long-term academic and career plans,medium,2
+FR-08,FR,,Website provides safe public contact links and a privacy notice without exposing private data,high,1
+FR-09,FR,,Visitor can toggle between Light and Dark visual themes with preference persisted in localStorage,low,2
+FR-10,FR,,Mobile visitors can open and close the navigation drawer using an accessible menu toggle,high,2
+NFR-01,NFR,,Layout renders without horizontal scrolling on mobile viewports down to 375px width,high,1
+NFR-02,NFR,,All pages declare UTF-8 encoding viewport meta tag and meaningful localized page titles,high,1
+NFR-03,NFR,,Interactive elements support keyboard navigation focus indicators and ARIA labels,medium,2
+NFR-04,NFR,,All images include descriptive alt attributes and SVG icons use accessible labels,high,1
+NFR-05,NFR,,Deployed site serves all pages and assets exclusively over HTTPS with zero mixed content,high,2
+NFR-06,NFR,,Initial page load completes in under 1.5 seconds on standard 4G connection without heavy frameworks,medium,2
+NFR-07,NFR,,Translation dictionary is decoupled from HTML markup in a structured JS module for maintainability,high,1
+US-01,US,FR-01,As a visitor I want to switch the site to Kazakh so I can read all content in my native language,high,1
+AC-01,AC,US-01,"Given the home page is open, When I click the button with data-testid='lang-kk', Then all visible UI labels and sections update to Kazakh and html lang becomes kk",high,1
+US-02,US,FR-01,As a visitor I want to switch the site to Russian so I can read all content in Russian,high,1
+AC-02,AC,US-02,"Given the home page is open, When I click the button with data-testid='lang-ru', Then all visible UI labels and sections update to Russian and html lang becomes ru",high,1
+US-03,US,FR-01,As a visitor I want to switch the site to English so international recruiters can review my profile,high,1
+AC-03,AC,US-03,"Given the home page is open, When I click the button with data-testid='lang-en', Then all visible UI labels and sections update to English and html lang becomes en",high,1
+US-04,US,FR-03,As a recruiter or professor I want to view the student's KBTU major and high school background,high,1
+AC-04,AC,US-04,"Given the page is loaded, When I navigate to the education section, Then KBTU Information Systems major and previous high school are clearly displayed",high,1
+US-05,US,FR-05,As a technical reviewer I want to filter projects by technology stack to inspect relevant engineering work,medium,1
+AC-05,AC,US-05,"Given the projects section, When I select a technology filter button, Then only matching project cards remain visible",medium,1
+US-06,US,FR-08,As a visitor I want to find safe contact channels and read the privacy policy,high,1
+AC-06,AC,US-06,"Given the page footer or contact section, When I inspect contact links and privacy section, Then public links work over HTTPS and no phone number or home address is exposed",high,1
+US-07,US,FR-09,As a reader I want to switch between light and dark themes for comfortable reading,low,2
+AC-07,AC,US-07,"Given any page state, When I click the theme toggle button, Then the color scheme switches and persists after page reload",low,2
+US-08,US,FR-10,As a mobile user on a 375px screen I want to access navigation and language buttons cleanly,high,2
+AC-08,AC,US-08,"Given a 375px wide viewport, When I open the page and tap the menu toggle if collapsed, Then all navigation links and language switchers are usable without horizontal scroll",high,2
