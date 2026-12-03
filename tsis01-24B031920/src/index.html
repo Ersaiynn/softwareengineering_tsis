@@ -3,24 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Personal engineering portfolio of Yersaiyn Narbay — Information Systems student at KBTU.">
-  <title>Yersaiyn Narbay — Information Systems @ KBTU</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <meta name="description" content="Personal page of Yersaiyn Narbay — Information Systems student at KBTU working with data pipelines and analysis.">
+  <title>Yersaiyn Narbay — Data &amp; Information Systems</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#intro" class="brand" aria-label="Home">YN<span class="accent">.</span></a>
+      <a href="#intro" class="brand" data-i18n="hero_name">Yersaiyn Narbay</a>
 
       <nav id="primary-nav" class="primary-nav" aria-label="Primary Navigation">
-        <a href="#intro" data-i18n="nav_intro">Intro</a>
+        <a href="#projects" data-i18n="nav_projects">Projects</a>
         <a href="#education" data-i18n="nav_education">Education</a>
         <a href="#subjects" data-i18n="nav_subjects">Subjects</a>
-        <a href="#projects" data-i18n="nav_projects">Projects</a>
         <a href="#activities" data-i18n="nav_activities">Activities</a>
         <a href="#plans" data-i18n="nav_plans">Plans</a>
         <a href="#contact" data-i18n="nav_contact">Contact</a>
@@ -33,8 +28,8 @@
           <button type="button" class="lang-btn is-active" data-testid="lang-en" data-lang="en" aria-pressed="true">EN</button>
         </div>
 
-        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme" aria-pressed="false">
-          <span class="theme-icon" aria-hidden="true">◐</span>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme" aria-pressed="false" title="Toggle theme">
+          <span aria-hidden="true">◐</span>
         </button>
 
         <button type="button" class="icon-btn menu-btn" data-testid="menu" aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation menu">
@@ -47,203 +42,142 @@
   <main class="container main-content">
     <!-- 1. INTRO -->
     <section id="intro" data-section="intro" class="hero-section">
-      <div class="hero-grid">
-        <div class="hero-text">
-          <p class="eyebrow mono" data-i18n="hero_eyebrow">ALMATY, KAZAKHSTAN · KBTU '28</p>
-          <h1 data-i18n="hero_name">Yersaiyn Narbay</h1>
-          <p class="lead" data-i18n="hero_bio">
-            Undergraduate student in Information Systems at Kazakh-British Technical University (KBTU), focused on backend engineering, automated data pipelines, and computer networks.
-          </p>
-          <div class="hero-links">
-            <a href="https://github.com/Ersaiynn" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub ↗</a>
-            <a href="https://www.linkedin.com/in/yersaiyn-narbay-914519357/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn ↗</a>
-            <a href="https://t.me/flamncq" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Telegram ↗</a>
+      <h1 data-i18n="hero_name">Yersaiyn Narbay</h1>
+      <p class="lead" data-i18n="hero_bio">
+        I am an Information Systems student at Kazakh-British Technical University (KBTU), focusing on data collection, schema validation, and reproducible analytical pipelines. I turn raw public datasets and APIs into structured tables ready for analysis.
+      </p>
+      <a href="#projects" class="jump-link" data-i18n="hero_cta">View projects ↓</a>
+    </section>
+
+    <!-- 2. PROJECTS -->
+    <section id="projects" data-section="projects" class="content-section">
+      <h2 data-i18n="proj_heading">Projects</h2>
+
+      <div class="projects-list">
+        <article class="project-entry">
+          <div class="project-header">
+            <h3 data-i18n="proj_1_title">European Climate &amp; Tourism</h3>
+            <a href="https://github.com/Ersaiynn/data_collection_sis1" target="_blank" rel="noopener noreferrer" class="text-link" data-i18n="code_link">Code on GitHub ↗</a>
           </div>
-        </div>
-        <div class="hero-avatar-wrap">
-          <img
-            src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' rx='24' fill='%23111318'/%3E%3Crect x='8' y='8' width='144' height='144' rx='18' fill='none' stroke='%23272A34' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FBFBF9' font-family='monospace' font-size='48' font-weight='700'%3EYN.%3C/text%3E%3Ccircle cx='128' cy='34' r='6' fill='%231D4ED8'/%3E%3C/svg%3E"
-            alt="Geometric monogram emblem for Yersaiyn Narbay"
-            data-i18n-alt="avatar_alt"
-            class="avatar-img"
-            width="136"
-            height="136">
-        </div>
+          <p class="project-row">
+            <strong data-i18n="label_question">Question:</strong>
+            <span data-i18n="proj_1_q">How do seasonal temperature and precipitation shifts align with regional tourist overnight stays across Europe?</span>
+          </p>
+          <p class="project-row">
+            <strong data-i18n="label_action">What I did:</strong>
+            <span data-i18n="proj_1_a">Built a Python pipeline combining Eurostat tourism statistics, Open-Meteo historical weather series, and NUTS 2 regional classifications into a single analytical table.</span>
+          </p>
+        </article>
+
+        <article class="project-entry">
+          <div class="project-header">
+            <h3 data-i18n="proj_2_title">New York 311 Service Requests</h3>
+            <a href="https://github.com/Ersaiynn/SIS2_DataCollection" target="_blank" rel="noopener noreferrer" class="text-link" data-i18n="code_link">Code on GitHub ↗</a>
+          </div>
+          <p class="project-row">
+            <strong data-i18n="label_question">Question:</strong>
+            <span data-i18n="proj_2_q">Which urban service categories produce recurring neighborhood backlogs, and how consistent are raw municipal complaint records before cleaning?</span>
+          </p>
+          <p class="project-row">
+            <strong data-i18n="label_action">What I did:</strong>
+            <span data-i18n="proj_2_a">Automated collection and cleaning of public municipal request data in Python, enforcing strict Pandera schema rules for data types, missing values, and categories before analysis.</span>
+          </p>
+        </article>
+
+        <article class="project-entry">
+          <div class="project-header">
+            <h3 data-i18n="proj_3_title">Kazakhstan Cinema Listings</h3>
+            <a href="https://github.com/sss0616/kino-kz-pipeline" target="_blank" rel="noopener noreferrer" class="text-link" data-i18n="code_link">Code on GitHub ↗</a>
+          </div>
+          <p class="project-row">
+            <strong data-i18n="label_question">Question:</strong>
+            <span data-i18n="proj_3_q">How do screening schedules, ticket prices, and film distribution vary across cinema chains in Kazakhstan?</span>
+          </p>
+          <p class="project-row">
+            <strong data-i18n="label_action">What I did:</strong>
+            <span data-i18n="proj_3_a">Co-developed a Python ETL pipeline that collects, normalizes, and structures daily cinema showtimes across multiple cities into clean relational tables.</span>
+          </p>
+        </article>
       </div>
     </section>
 
-    <!-- 2. EDUCATION -->
+    <!-- 3. EDUCATION -->
     <section id="education" data-section="education" class="content-section">
-      <div class="section-head">
-        <span class="section-num mono">01</span>
-        <h2 data-i18n="edu_heading">Education</h2>
-      </div>
+      <h2 data-i18n="edu_heading">Education</h2>
       <div class="timeline">
         <article class="timeline-item">
-          <div class="timeline-meta mono" data-i18n="edu_kbtu_period">2024 — Present</div>
+          <div class="timeline-period" data-i18n="edu_kbtu_period">2024 — Present</div>
           <div class="timeline-body">
             <h3 data-i18n="edu_kbtu_title">Kazakh-British Technical University (KBTU)</h3>
-            <p class="subtitle" data-i18n="edu_kbtu_degree">B.Sc. in Information Systems · School of Information Technology and Engineering</p>
-            <p data-i18n="edu_kbtu_desc">Coursework in software engineering, data engineering, relational databases, full-stack web architectures, and enterprise networking.</p>
+            <p class="timeline-degree" data-i18n="edu_kbtu_degree">B.Sc. in Information Systems · School of Information Technology and Engineering</p>
+            <p class="timeline-desc" data-i18n="edu_kbtu_desc">Studying data engineering, relational databases, software engineering, web architecture, and computer networks.</p>
           </div>
         </article>
+
         <article class="timeline-item">
-          <div class="timeline-meta mono" data-i18n="edu_school_period">Graduated 2024</div>
+          <div class="timeline-period" data-i18n="edu_school_period">Graduated 2024</div>
           <div class="timeline-body">
             <h3 data-i18n="edu_school_title">Secondary School No. 1</h3>
-            <p class="subtitle" data-i18n="edu_school_degree">General Secondary Education</p>
-            <p data-i18n="edu_school_desc">Completed secondary school curriculum with strong focus on mathematics, algorithms, and computer science fundamentals.</p>
+            <p class="timeline-degree" data-i18n="edu_school_degree">General Secondary Education</p>
+            <p class="timeline-desc" data-i18n="edu_school_desc">Completed secondary school with a focus on mathematics, algorithms, and computer science fundamentals.</p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 3. SUBJECTS -->
+    <!-- 4. SUBJECTS -->
     <section id="subjects" data-section="subjects" class="content-section">
-      <div class="section-head">
-        <span class="section-num mono">02</span>
-        <h2 data-i18n="subj_heading">Completed Subjects &amp; Technical Stack</h2>
-      </div>
-      <div class="subjects-grid">
-        <article class="card">
-          <h3 data-i18n="subj_1_title">Software Engineering</h3>
-          <p data-i18n="subj_1_desc">Requirements engineering, UML modeling, Agile iterations, automated testing, and AI-assisted code review.</p>
-          <span class="tag mono">UML · Git · Testing</span>
-        </article>
-        <article class="card">
-          <h3 data-i18n="subj_2_title">Data Collection &amp; Engineering</h3>
-          <p data-i18n="subj_2_desc">API ingestion, headless browser scraping, schema validation, and reproducible ETL workflows.</p>
-          <span class="tag mono">Python · Playwright · Pandera</span>
-        </article>
-        <article class="card">
-          <h3 data-i18n="subj_3_title">Computer Networks (Cisco CCNA)</h3>
-          <p data-i18n="subj_3_desc">VLAN segmentation, OSPF routing, ACL security policies, NAT/PAT, and IPv6 subnetting.</p>
-          <span class="tag mono">Cisco IOS · OSPF · ACL</span>
-        </article>
-        <article class="card">
-          <h3 data-i18n="subj_4_title">Full-Stack Web Development</h3>
-          <p data-i18n="subj_4_desc">Component-based client interfaces, RESTful API design, relational schemas, and JWT authentication.</p>
-          <span class="tag mono">Angular · Django REST · SQLite</span>
-        </article>
-        <article class="card">
-          <h3 data-i18n="subj_5_title">System Analysis &amp; Design</h3>
-          <p data-i18n="subj_5_desc">Capacity planning, network throughput estimation, storage sizing, and architectural trade-off evaluation.</p>
-          <span class="tag mono">Architecture · Capacity</span>
-        </article>
-        <article class="card">
-          <h3 data-i18n="subj_6_title">Databases &amp; Algorithms</h3>
-          <p data-i18n="subj_6_desc">SQL query optimization, data normalization, algorithmic complexity, and object-oriented design in Java.</p>
-          <span class="tag mono">SQL · Java · Data Structures</span>
-        </article>
-      </div>
+      <h2 data-i18n="subj_heading">Completed Subjects</h2>
+      <ul class="compact-list">
+        <li>
+          <strong data-i18n="subj_1_title">Data Collection &amp; Engineering</strong> —
+          <span data-i18n="subj_1_desc">API ingestion, headless browser extraction (Playwright, Selenium), schema validation (Pandera), and ETL workflows.</span>
+        </li>
+        <li>
+          <strong data-i18n="subj_2_title">Software Engineering</strong> —
+          <span data-i18n="subj_2_desc">Requirements specification, UML modeling, Agile iterations, structured testing, and code review.</span>
+        </li>
+        <li>
+          <strong data-i18n="subj_3_title">Databases &amp; Algorithms</strong> —
+          <span data-i18n="subj_3_desc">Relational modeling, SQL query optimization, data normalization, and algorithmic problem solving in Python and Java.</span>
+        </li>
+        <li>
+          <strong data-i18n="subj_4_title">Computer Networks (Cisco CCNA)</strong> —
+          <span data-i18n="subj_4_desc">VLAN segmentation, OSPF routing, access control lists (ACL), NAT/PAT, and IPv6 addressing.</span>
+        </li>
+        <li>
+          <strong data-i18n="subj_5_title">Web Development &amp; System Analysis</strong> —
+          <span data-i18n="subj_5_desc">REST API architecture (Django REST, Angular), capacity planning, and system trade-off evaluation.</span>
+        </li>
+      </ul>
     </section>
 
-    <!-- 4. PROJECTS -->
-    <section id="projects" data-section="projects" class="content-section">
-      <div class="section-head section-head-split">
-        <div class="section-title-group">
-          <span class="section-num mono">03</span>
-          <h2 data-i18n="proj_heading">Selected Projects</h2>
-        </div>
-        <div class="filter-bar" role="group" aria-label="Filter projects by technology">
-          <button type="button" class="filter-btn is-active" data-filter="all" data-i18n="filter_all">All</button>
-          <button type="button" class="filter-btn" data-filter="data" data-i18n="filter_data">Python / Data</button>
-          <button type="button" class="filter-btn" data-filter="fullstack" data-i18n="filter_fullstack">Full-Stack</button>
-        </div>
-      </div>
-
-      <div class="projects-grid">
-        <article class="card project-card" data-category="data">
-          <div class="project-top">
-            <span class="mono project-type">ETL · API</span>
-            <a href="https://github.com/Ersaiynn/data_collection_sis1" target="_blank" rel="noopener noreferrer" class="repo-link mono">GitHub ↗</a>
-          </div>
-          <h3>data_collection_sis1</h3>
-          <p data-i18n="proj_1_desc">Data research pipeline integrating Eurostat regional tourism statistics, Open-Meteo weather metrics, and NUTS 2 regional classifications.</p>
-          <div class="tag-row mono">
-            <span>Python</span><span>Eurostat API</span><span>Open-Meteo</span>
-          </div>
-        </article>
-
-        <article class="card project-card" data-category="data">
-          <div class="project-top">
-            <span class="mono project-type">SCRAPING · QA</span>
-            <a href="https://github.com/Ersaiynn/SIS2_DataCollection" target="_blank" rel="noopener noreferrer" class="repo-link mono">GitHub ↗</a>
-          </div>
-          <h3>SIS2_DataCollection</h3>
-          <p data-i18n="proj_2_desc">Automated web extraction and data cleaning pipeline using headless browser automation and strict Pandera schema validation.</p>
-          <div class="tag-row mono">
-            <span>Playwright</span><span>Selenium</span><span>Pandera</span>
-          </div>
-        </article>
-
-        <article class="card project-card" data-category="data">
-          <div class="project-top">
-            <span class="mono project-type">TEAM PIPELINE</span>
-            <a href="https://github.com/sss0616/kino-kz-pipeline" target="_blank" rel="noopener noreferrer" class="repo-link mono">GitHub ↗</a>
-          </div>
-          <h3>kino-kz-pipeline</h3>
-          <p data-i18n="proj_3_desc">Collaborative data engineering pipeline collecting, normalizing, and structuring cinema screening schedules across Kazakhstan.</p>
-          <div class="tag-row mono">
-            <span>Python</span><span>ETL</span><span>Data Cleaning</span>
-          </div>
-        </article>
-
-        <article class="card project-card" data-category="fullstack">
-          <div class="project-top">
-            <span class="mono project-type">WEB APP</span>
-            <a href="https://github.com/Ersaiynn" target="_blank" rel="noopener noreferrer" class="repo-link mono">GitHub ↗</a>
-          </div>
-          <h3 data-i18n="proj_4_title">Full-Stack Academic Service</h3>
-          <p data-i18n="proj_4_desc">Web platform built with an Angular TypeScript client, Django REST Framework backend, SQLite storage, and JWT authentication.</p>
-          <div class="tag-row mono">
-            <span>Angular</span><span>Django REST</span><span>JWT</span>
-          </div>
-        </article>
-      </div>
+    <!-- 5. ACTIVITIES -->
+    <section id="activities" data-section="activities" class="content-section">
+      <h2 data-i18n="act_heading">Interests &amp; Activities</h2>
+      <p class="prose-block" data-i18n="act_paragraph">
+        Outside coursework, I enjoy participating in team lab defenses at KBTU and attending local engineering meetups in Almaty such as Kolesa Junday. In my free time, I follow European football through statistical match metrics and Fantasy Premier League modeling, and I like tuning Linux and Git Bash command-line workflows for everyday work.
+      </p>
     </section>
 
-    <!-- 5. ACTIVITIES & 6. PLANS -->
-    <div class="two-col-sections">
-      <section id="activities" data-section="activities" class="content-section">
-        <div class="section-head">
-          <span class="section-num mono">04</span>
-          <h2 data-i18n="act_heading">Activities &amp; Interests</h2>
-        </div>
-        <ul class="clean-list">
-          <li data-i18n="act_1">Team lab defenses and peer code reviews within KBTU Information Systems coursework.</li>
-          <li data-i18n="act_2">Attending local Almaty software engineering conferences and developer meetups (Kolesa Junday'26).</li>
-          <li data-i18n="act_3">Statistical football match analysis and Fantasy Premier League squad modeling.</li>
-          <li data-i18n="act_4">PC hardware tuning, Linux/Git Bash workflow automation, and competitive tactical gaming.</li>
-        </ul>
-      </section>
+    <!-- 6. PLANS -->
+    <section id="plans" data-section="plans" class="content-section">
+      <h2 data-i18n="plan_heading">Plans</h2>
+      <p class="prose-block" data-i18n="plan_paragraph">
+        Over the next two years at KBTU, I plan to deepen my skills in distributed data processing, backend API design, and automated data quality testing. My goal is to join an engineering team as a Data or Backend Engineer intern and build reliable data-intensive applications.
+      </p>
+    </section>
 
-      <section id="plans" data-section="plans" class="content-section">
-        <div class="section-head">
-          <span class="section-num mono">05</span>
-          <h2 data-i18n="plan_heading">Future Plans</h2>
-        </div>
-        <ul class="clean-list">
-          <li data-i18n="plan_1"><strong>Short-term (2026–2027):</strong> Deepen expertise in distributed backend services, asynchronous data pipelines, and network security labs.</li>
-          <li data-i18n="plan_2"><strong>Mid-term (2027–2028):</strong> Complete software/data engineering internships in Kazakhstan or international tech teams and defend B.Sc. thesis at KBTU.</li>
-          <li data-i18n="plan_3"><strong>Long-term:</strong> Architect fault-tolerant backend systems and high-throughput data platforms as a Software / Data Engineer.</li>
-        </ul>
-      </section>
-    </div>
-
-    <!-- 7. CONTACT & 8. PRIVACY -->
+    <!-- 7. CONTACT -->
     <section id="contact" data-section="contact" class="content-section">
-      <div class="section-head">
-        <span class="section-num mono">06</span>
-        <h2 data-i18n="contact_heading">Contact</h2>
-      </div>
-      <p class="contact-copy" data-i18n="contact_desc">
-        Open to engineering internships, study collaborations, and technical discussions via public channels:
+      <h2 data-i18n="contact_heading">Contact</h2>
+      <p class="prose-block" data-i18n="contact_desc">
+        You can review my repositories or reach out regarding data projects and internships through these public links:
       </p>
       <div class="contact-links">
-        <a href="https://github.com/Ersaiynn" target="_blank" rel="noopener noreferrer" class="contact-pill mono">github.com/Ersaiynn ↗</a>
-        <a href="https://www.linkedin.com/in/yersaiyn-narbay-914519357/" target="_blank" rel="noopener noreferrer" class="contact-pill mono">linkedin.com/in/yersaiyn-narbay ↗</a>
-        <a href="https://t.me/flamncq" target="_blank" rel="noopener noreferrer" class="contact-pill mono">t.me/flamncq ↗</a>
+        <a href="https://github.com/Ersaiynn" target="_blank" rel="noopener noreferrer" class="text-link">GitHub (github.com/Ersaiynn) ↗</a>
+        <a href="https://www.linkedin.com/in/yersaiyn-narbay-914519357/" target="_blank" rel="noopener noreferrer" class="text-link">LinkedIn ↗</a>
+        <a href="https://t.me/flamncq" target="_blank" rel="noopener noreferrer" class="text-link">Telegram (@flamncq) ↗</a>
       </div>
     </section>
   </main>
@@ -251,12 +185,12 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <section id="privacy" data-section="privacy" class="privacy-box">
-        <strong class="mono" data-i18n="privacy_title">Privacy Notice:</strong>
+        <strong data-i18n="privacy_title">Privacy:</strong>
         <span data-i18n="privacy_text">
-          This static website uses no tracking cookies, analytics scripts, or server-side data collection. Language and theme preferences are stored strictly in your local browser storage.
+          This static page uses no tracking cookies, third-party analytics, or server-side data collection. Language and theme choices stay locally in your browser.
         </span>
       </section>
-      <p class="copyright mono">© 2026 Yersaiyn Narbay · KBTU</p>
+      <p class="copyright">© 2026 Yersaiyn Narbay · KBTU</p>
     </div>
   </footer>
 
