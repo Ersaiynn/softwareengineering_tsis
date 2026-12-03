@@ -1,0 +1,14 @@
+sequenceDiagram
+    actor Visitor
+    participant UI as DOM (index.html)
+    participant I18N as AppController (app.js)
+    participant Store as localStorage
+
+    Visitor->>UI: Clicks language button [data-testid="lang-kk"]
+    UI->>I18N: Trigger click event ("kk")
+    I18N->>I18N: Lookup dictionary[kk]
+    I18N->>UI: Update textContent for all [data-i18n] nodes
+    I18N->>UI: Update <title> and aria-pressed states
+    I18N->>UI: Set document.documentElement.lang = "kk"
+    I18N->>Store: Save preferred_lang = "kk"
+    UI-->>Visitor: Render complete Kazakh interface
