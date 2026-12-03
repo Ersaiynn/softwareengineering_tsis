@@ -1,0 +1,15 @@
+flowchart TD
+    subgraph ClientBrowser["Client Browser (HTTPS)"]
+        HTML["index.html\n(Semantic Sections & data-testid Hooks)"]
+        CSS["styles.css\n(CSS Variables, Responsive Grid, 375px Safe)"]
+        JS["app.js\n(i18n Engine, Stack Filter, Theme Toggle, Mobile Nav)"]
+        DATA["translations.js\n(kk / ru / en Structured Content)"]
+        LS[("Web localStorage\n(lang & theme)")]
+
+        HTML --> CSS
+        HTML --> JS
+        JS --> DATA
+        JS <--> LS
+    end
+
+    Host["InfinityFree Static Hosting\n(htdocs/ over HTTPS)"] --> ClientBrowser
