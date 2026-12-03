@@ -1,27 +1,117 @@
-# 03. Software Architecture & Design Decisions (T3)
+# Sitemap & Low-Fidelity Wireframes
 
-## 1. System Architecture
-The website is designed as a lightweight, zero-dependency static web application (`HTML5`, `CSS3`, `ES6+ JavaScript`) hosted inside InfinityFree's `htdocs/` directory over HTTPS.
+## Sitemap
 
-- **Presentation Layer (`index.html`, `styles.css`):** Uses semantic landmarks (`<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`), an editorial color system (`#F7F4ED` paper background, `#242320` graphite ink, `#752F3B` burgundy accent, plus a dark theme toggle), `Georgia` serif headings paired with system sans-serif body text, and responsive CSS layouts tested at `375px` and `1366px`[cite: 3].
-- **Content & Localization Layer (`translations.js`):** Separates all trilingual copy (`kk`, `ru`, `en`) from DOM structure via `data-i18n="<key>"` attributes[cite: 28, 31].
-- **Application Logic (`app.js`):** Handles language switching (including updating `<html lang>` and `<title>`), scroll-spy active navigation highlighting, mobile drawer navigation (`data-testid="menu"`), and theme persistence via `localStorage`[cite: 3, 28].
+```mermaid
+flowchart LR
+    Home["index.html - Single-Page Portfolio"]
+    Home --> S1["intro - Hero and Identity"]
+    Home --> S2["projects - Data Case Studies"]
+    Home --> S3["education - KBTU and High School"]
+    Home --> S4["subjects - Completed Subjects"]
+    Home --> S5["activities - Interests and Activities"]
+    Home --> S6["plans - Career and Study Plans"]
+    Home --> S7["contact - Public Links"]
+    Home --> S8["privacy - Privacy Notice"]
+```
 
-Visual diagrams and wireframes are stored in `docs/diagrams/sequence_i18n.mmd`, `docs/diagrams/component_arch.mmd`, and `docs/diagrams/sitemap_wireframes.md`[cite: 1, 27].
+## Desktop Wireframe (1366px)
 
-## 2. Design Decisions & Trade-offs
+```text
++-------------------------------------------------------------------------------+
+| Yersaiyn Narbay   Projects Education Subjects Activities Plans Contact [KK|RU|EN] [◐] |
++-------------------------------------------------------------------------------+
+|  Yersaiyn Narbay                                                              |
+|  I am an Information Systems student at KBTU focusing on data collection...   |
+|  View projects ↓                                                              |
++-------------------------------------------------------------------------------+
+|  Projects                                                                     |
+|  European Climate & Tourism                                  Code on GitHub ↗ |
+|  Question: How do seasonal temperature and precipitation shifts align...      |
+|  What I did: Built a Python pipeline combining Eurostat tourism statistics... |
+|  ---------------------------------------------------------------------------  |
+|  New York 311 Service Requests                               Code on GitHub ↗ |
+|  Question: Which urban service categories produce recurring backlogs...       |
+|  What I did: Automated collection and cleaning in Python using Pandera...     |
+|  ---------------------------------------------------------------------------  |
+|  Kazakhstan Cinema Listings                                  Code on GitHub ↗ |
+|  Question: How do screening schedules, ticket prices, and film distribution.. |
+|  What I did: Co-developed a Python ETL pipeline for daily cinema showtimes... |
++-------------------------------------------------------------------------------+
+|  Education                                                                    |
+|  ● 2024 — Present | Kazakh-British Technical University (KBTU)                |
+|  ● Graduated 2024 | Secondary School No. 1                                    |
++-------------------------------------------------------------------------------+
+|  Completed Subjects                                                           |
+|  • Data Collection & Engineering — API ingestion, Playwright, Pandera, ETL    |
+|  • Software Engineering — Requirements, UML, Agile, testing, code review      |
+|  • Databases & Algorithms — SQL optimization, normalization, Python & Java    |
+|  • Computer Networks (Cisco CCNA) — VLAN, OSPF, ACL, NAT/PAT, IPv6            |
+|  • Web Development & System Analysis — Django REST, Angular, capacity planning|
++-------------------------------------------------------------------------------+
+|  Interests & Activities                                                       |
+|  Outside coursework, I enjoy participating in team lab defenses at KBTU...    |
++-------------------------------------------------------------------------------+
+|  Plans                                                                        |
+|  Over the next two years at KBTU, I plan to deepen my skills in distributed...|
++-------------------------------------------------------------------------------+
+|  Contact                                                                      |
+|  GitHub ([github.com/Ersaiynn](https://github.com/Ersaiynn)) ↗   LinkedIn ↗   Telegram (@flamncq) ↗          |
++-------------------------------------------------------------------------------+
+|  Privacy: This static page uses no tracking cookies or analytics.             |
+|  © 2026 Yersaiyn Narbay · KBTU                                                |
++-------------------------------------------------------------------------------+
+```
 
-### Decision 1: Client-Side JS Dictionary (`translations.js`) vs. Separate HTML Pages (`/kk/`, `/ru/`, `/en/`)
-- **Choice:** Single `index.html` with dynamic DOM text replacement via a structured JavaScript dictionary.
-- **Pros:** Eliminates HTML duplication across three languages; preserves scroll position when switching languages; guarantees synchronized layout and automated `data-testid` hooks across all locales[cite: 3].
-- **Trade-offs / Cons:** Requires JavaScript enabled in the browser (standard for modern automated browser graders and users) and slightly increases initial JS payload (~11 KB), which remains negligible compared to multi-page maintenance overhead.
+## Mobile Wireframe (375px)
 
-### Decision 2: Pure Static Frontend (`has_auth: false`) vs. PHP/MySQL Backend on InfinityFree
-- **Choice:** Pure static HTML/CSS/JS with no server-side scripts or database[cite: 2, 16].
-- **Pros:** Instant Time-to-First-Byte (TTFB), zero SQL injection or session-hijacking attack surface, 100% compatibility with InfinityFree static serving, and full client-side resilience once loaded.
-- **Trade-offs / Cons:** Contact communication relies on external verified channels (GitHub, LinkedIn, Telegram) rather than a server-processed contact form, which is intentional to avoid storing visitor PII or exposing backend credentials[cite: 15, 26].
-
-### Decision 3: Native System Fonts & Zero-Asset Editorial Layout vs. External CSS/Font Frameworks
-- **Choice:** Custom editorial CSS using `Georgia` serif headings, native OS sans-serif body fonts, and thin border dividers without external font CDNs or raster images.
-- **Pros:** Zero external network requests for fonts or icons, zero risk of broken asset links on free hosting, immediate First Contentful Paint, and full layout stability down to `375px`[cite: 3].
-- **Trade-offs / Cons:** Visual hierarchy relies strictly on typography, spacing, and subtle color contrast rather than decorative graphics or card shadows.
+```text
++-----------------------------------+
+| Yersaiyn Narbay   [KK|RU|EN] [◐][☰]|
++-----------------------------------+
+| (Expanded Drawer when menu tapped)|
+| Projects · Education · Subjects   |
+| Activities · Plans · Contact      |
++-----------------------------------+
+| Yersaiyn Narbay                   |
+| Information Systems student at... |
+| View projects ↓                   |
++-----------------------------------+
+| Projects                          |
+| European Climate & Tourism        |
+| Code on GitHub ↗                  |
+| Question: ...                     |
+| What I did: ...                   |
+| --------------------------------- |
+| New York 311 Service Requests     |
+| Code on GitHub ↗                  |
+| Question: ...                     |
+| What I did: ...                   |
+| --------------------------------- |
+| Kazakhstan Cinema Listings        |
+| Code on GitHub ↗                  |
++-----------------------------------+
+| Education                         |
+| ● 2024 — Present                  |
+| KBTU · B.Sc. Information Systems  |
+| ● Graduated 2024                  |
+| Secondary School No. 1            |
++-----------------------------------+
+| Completed Subjects                |
+| • Data Collection & Engineering   |
+| • Software Engineering            |
+| • Databases & Algorithms          |
+| • Computer Networks (Cisco CCNA)  |
+| • Web Dev & System Analysis       |
++-----------------------------------+
+| Interests & Activities            |
+| Short first-person paragraph...   |
++-----------------------------------+
+| Plans                             |
+| Short roadmap paragraph...        |
++-----------------------------------+
+| Contact & Privacy                 |
+| GitHub · LinkedIn · Telegram      |
+| Static page; no cookies/trackers  |
++-----------------------------------+
+```
