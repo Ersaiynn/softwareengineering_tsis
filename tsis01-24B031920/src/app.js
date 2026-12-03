@@ -96,7 +96,7 @@
   window.addEventListener("scroll", updateActiveNav, { passive: true });
 
   let savedLang = "en";
-  let savedTheme = "light";
+  let savedTheme = "dark";
   try {
     savedLang = localStorage.getItem("preferred_lang") || "en";
     savedTheme = localStorage.getItem("preferred_theme") || "light";
