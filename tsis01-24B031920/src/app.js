@@ -4,8 +4,11 @@
   const themeToggle = document.getElementById("theme-toggle");
   const menuToggle = document.querySelector('[data-testid="menu"]');
   const primaryNav = document.getElementById("primary-nav");
+  const navLinks = document.querySelectorAll("#primary-nav a");
   const filterButtons = document.querySelectorAll(".filter-btn");
   const projectCards = document.querySelectorAll(".project-card");
+  const progressBar = document.getElementById("scroll-progress");
+  const trackedSections = document.querySelectorAll("main section[data-section]");
 
   function setLanguage(lang) {
     const safeLang = SUPPORTED_LANGS.includes(lang) ? lang : "en";
@@ -68,6 +71,27 @@
     });
   }
 
+  function updateScrollUI() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    if (progressBar && docHeight > 0) {
+      const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+      progressBar.style.width = pct + "%";
+    }
+
+    let currentId = "intro";
+    trackedSections.forEach((sec) => {
+      if (scrollTop >= sec.offsetTop - 140) {
+        currentId = sec.getAttribute("id");
+      }
+    });
+
+    navLinks.forEach((link) => {
+      const isMatch = link.getAttribute("href") === "#" + currentId;
+      link.classList.toggle("is-current", isMatch);
+    });
+  }
+
   langButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       setLanguage(btn.getAttribute("data-lang"));
@@ -88,7 +112,7 @@
       primaryNav.classList.toggle("is-open", !expanded);
     });
 
-    primaryNav.querySelectorAll("a").forEach((link) => {
+    navLinks.forEach((link) => {
       link.addEventListener("click", () => {
         menuToggle.setAttribute("aria-expanded", "false");
         primaryNav.classList.remove("is-open");
@@ -102,16 +126,46 @@
     });
   });
 
-  // Initialize saved preferences
+  window.addEventListener("scroll", updateScrollUI, { passive: true });
+
+  // Scroll-reveal with safety fallback for automated headless browsers
+  const revealTargets = document.querySelectorAll(".content-section, .card");
+  revealTargets.forEach((el) => el.classList.add("reveal"));
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    revealTargets.forEach((el) => observer.observe(el));
+  }
+  setTimeout(() => {
+    revealTargets.forEach((el) => el.classList.add("is-visible"));
+  }, 500);
+
+  // Initialize saved or OS-preferred settings
   let savedLang = "en";
-  let savedTheme = "light";
+  let savedTheme = null;
   try {
     savedLang = localStorage.getItem("preferred_lang") || "en";
-    savedTheme = localStorage.getItem("preferred_theme") || "light";
+    savedTheme = localStorage.getItem("preferred_theme");
   } catch (_) {
     // Fallback to defaults
   }
 
+  if (!savedTheme) {
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    savedTheme = prefersDark ? "dark" : "light";
+  }
+
   setTheme(savedTheme);
   setLanguage(savedLang);
+  updateScrollUI();
 })();
