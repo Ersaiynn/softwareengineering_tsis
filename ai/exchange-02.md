@@ -1,19 +1,53 @@
+---
 id: 2
-date: 2026-12-03
-tool: Bolt.new
-model: Claude Sonnet (Bolt.new Agent)
-stage: implementation
+date: Not recorded in export
+tool: Gemini
+model: Not recorded in transcript
+stage: debugging
+---
+
 ## Prompt summary
-Generate the initial single-page trilingual portfolio prototype from the requirements and design specification.
+Investigate a folder-creation error
+
 ## Exact prompt
-Build a minimalist, editorial personal portfolio website (inspired by karpathy.ai and mihaileric.com) in pure semantic HTML5, CSS3, and vanilla JavaScript (no frameworks) for Yersaiyn Narbay, an Information Systems undergraduate at KBTU (2024 cohort, graduated from Secondary School No. 1 in 2024). Strict technical & grading requirements: 1. Trilingual support (kk, ru, en) via JS dictionary. 2. Language buttons with data-testid="lang-kk", "lang-ru", "lang-en" updating <html lang> and <title>. 3. Mobile menu button data-testid="menu" for viewports < 768px, zero horizontal scroll at 375px. 4. Eight sections with data-section="intro/education/subjects/activities/projects/plans/contact/privacy". 5. Light/Dark toggle, project filtering, and public links (GitHub, LinkedIn, Telegram).
+failed to create folder
+
 ## Complete response
-Bolt.new generated an initial HTML/CSS/JS prototype (`https://bolt.new/~/sb1-uikwzdja`) with dark theme styling, top navigation bar, language switcher buttons (`KK`, `RU`, `EN`), and sections for intro, education, subjects, activities, projects, plans, contact, and privacy.
+Ошибка failed to create folder возникает потому, что корневой каталог Home (/) на InfinityFree закрыт от записи — создавать в нём папки запрещено. Сама системная папка htdocs сейчас не отображается в filemanager.ai из-за текущего технического сбоя на серверах InfinityFree (красный баннер об инциденте в панели аккаунта).
+Обойти зависший веб-менеджер можно прямым подключением по FTP сразу к пути /htdocs.
+
+
+
+
+1Подключись к хостингу через FileZilla
+3 мин
+
+
+Установи и открой бесплатный клиент FileZilla Client. Вернись на вкладку обзора аккаунта ([dash.infinityfree.com/accounts/if0_43606276](https://dash.infinityfree.com/accounts/if0_43606276)), скопируй данные из блоков FTP Details и Account Details и введи их в верхнюю панель быстрого подключения FileZilla: Хост ftpupload.net, Имя пользователя if0_43606276, Пароль (нажми на иконку глаза рядом с полем PASSWORD), Порт 21, затем нажми Быстрое соединение. Verification: В журнале сообщений в верхней части FileZilla появилась строка об успешном входе на сервер (Logged in).
+
+
+2Открой скрытый каталог /htdocs вручную
+1 мин
+
+
+Даже если корневой список папок справа выглядит пустым, кликни в поле ввода Удалённый сайт (справа над списком файлов сервера), впиши вручную /htdocs и нажми клавишу Enter. Verification: В поле «Удалённый сайт» закрепился путь /htdocs, а в журнале нет красной ошибки 550.
+
+
+3Загрузи 4 файла из папки src/ и проверь сайт
+2 мин
+
+
+В левой панели FileZilla открой локальную папку src/ на компьютере, выдели файлы index.html, styles.css, translations.js и app.js и перетащи их в правую панель внутри /htdocs. После окончания передачи открой в браузере [https://yersaiyn24b031920.infinityfreeapp.com](https://yersaiyn24b031920.infinityfreeapp.com) (строго с https:// и без www.). Verification: В правой панели /htdocs отображаются все 4 файла с ненулевым размером, а сайт открывается в браузере.
+Если FileZilla при переходе в /htdocs выдаст красную ошибку 550 Can't change directory to /htdocs, значит из-за сбоя панели управления сервер ещё не развернул файловую систему нового аккаунта. В этом случае нужно дождаться исчезновения красного баннера об инциденте на dash.infinityfree.com (либо создать второй бесплатный аккаунт сразу после окончания сбоя) и повторить загрузку.
+
 ## Output used
-Saved initial prompt and screenshot in `docs/evidence/` and used the layout structure as the baseline for `src/index.html`.
+The exchange records an upload failure.
+
 ## Problems found
-1) Bolt.new hallucinated the affiliation "Satbayev University's KBTU" in the hero biography. 2) Inline translations inside HTML made full Kazakh and Russian proofreading harder.
+The root cause was not independently verified.
+
 ## Changes made
-Corrected the university description to "Kazakh-British Technical University (KBTU)" and extracted all `kk`, `ru`, and `en` strings into a dedicated `src/translations.js` dictionary.
+Deployment was later completed on the working domain.
+
 ## Verification sources
-Visual inspection of Bolt.new preview (`docs/evidence/first_output.png`) and KBTU official naming conventions.
+docs/evidence/t14_live_https.png

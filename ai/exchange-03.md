@@ -1,20 +1,32 @@
+---
 id: 3
-date: 2026-12-03
+date: Not recorded in export
 tool: Gemini
-model: Gemini 2.5 Pro
-stage: debugging
-## Prompt summary
-Fix GitHub Mermaid diagram rendering errors (`Unable to render rich display` / `Unable to render code block`).
-## Exact prompt
-GitHub shows "Unable to render code block" on `component_arch.mmd` and "Unable to render rich display" on `sitemap_wireframes.md`. Diagnose why Mermaid fails to parse the diagram nodes and provide valid Mermaid syntax.
-## Complete response
-Identified two root causes: (1) `.mmd` files must contain raw Mermaid syntax without markdown triple-backtick fences, and (2) GitHub's Mermaid parser rejects unescaped `#`, `&`, and parentheses `()` inside node labels, as well as `\n` instead of `<br/>`.
-## Output used
-Applied the cleaned Mermaid definitions across `docs/diagrams/component_arch.mmd`, `docs/diagrams/sequence_i18n.mmd`, and `docs/diagrams/sitemap_wireframes.md`.
-## Problems found
-None after removing special characters and markdown fences from `.mmd` files.
-## Changes made
-Replaced `\n` with `<br/>`, removed `#` and parentheses from node labels, and verified green diagram rendering in GitHub's Preview tab.
-## Verification sources
-GitHub repository Preview renderer for `.mmd` and `.md` files.
+model: Not recorded in transcript
+stage: planning
+---
 
+## Prompt summary
+Clarify deployment constraints
+
+## Exact prompt
+а в задании написано через че именно или без разницы
+
+## Complete response
+В требованиях проекта базовым вариантом указан InfinityFree, но техническая проверка смотрит на два главных условия: сайт открывается по публичной https://-ссылке без авторизации, а выбранный хостинг честно указан в docs/06_deployment.md и submission.json.
+Как лучше поступить прямо сейчас:
+* Если в тексте задания жёстко прописан только InfinityFree: подними сайт на Netlify Drop или GitHub Pages как временную рабочую версию, чтобы спокойно закончить скриншоты и отчёты, а перед финальной отправкой ещё раз проверь InfinityFree — их сбои с File Manager обычно чинят за пару часов, после чего останется закинуть 4 файла в htdocs и заменить ссылку в документах.
+* Если в задании разрешён любой бесплатный статический хостинг (InfinityFree / GitHub Pages / Netlify): смело сдавай ссылку с GitHub Pages или Netlify — они работают по HTTPS стабильнее и быстрее.
+Загляни в пункт про деплой в твоём задании (можешь скопировать формулировку сюда) или сразу пришли рабочую https://-ссылку, когда зальёшь сайт — после этого соберём финальные отчёты и submission.json.
+
+## Output used
+The site was hosted on InfinityFree.
+
+## Problems found
+The answer was conditional on the assignment wording.
+
+## Changes made
+Recorded the live URL.
+
+## Verification sources
+submission/04_Demo.txt
