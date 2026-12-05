@@ -5,12 +5,14 @@ Every acceptance criterion (`AC-01` through `AC-08`) defined in `docs/requiremen
 
 ## 2. Automated & Browser DevTools Checks
 - **DOM Grading Markers Verification:** Ran DevTools console assertions verifying the presence of `[data-testid="lang-kk"]`, `[data-testid="lang-ru"]`, `[data-testid="lang-en"]`, `[data-testid="menu"]`, and all eight `[data-section]` blocks (`intro`, `education`, `subjects`, `activities`, `projects`, `plans`, `contact`, `privacy`).
-- **Responsive Viewport Audit (`375px`):** Verified in Chrome DevTools Device Mode (`375x812`) that `document.documentElement.scrollWidth === window.innerWidth` across all three languages and both Light and Dark themes.
-- **HTML/CSS & Accessibility Audit:** Verified valid UTF-8 meta declaration, viewport tag, localized `<title>` and `<html lang>` updates, keyboard focus outlines (`:focus-visible`), and localized `alt` text on the SVG monogram.
+- **Responsive viewport audit:** On 6 December 2026, the published site had no horizontal overflow at 375 or 1280 px in Kazakh, Russian or English.
+- **HTML and accessibility audit:** Verified UTF-8, the viewport tag, localized page titles, updates to the HTML language attribute and visible keyboard focus.
+- **Theme persistence (T-07):** On 6 December 2026, the published site started in light mode with the toggle's `aria-pressed` value set to `false`. After toggling dark mode, both `data-theme="dark"` and `aria-pressed="true"` persisted after reloading. The background after reload was `rgb(14, 27, 46)`.
+- **Keyboard navigation (T-09):** On 6 December 2026 at 375 px, Tab reached the language controls and mobile menu with visible focus. Enter updated the selected language state and opened the menu. Activating Projects led to `#projects` and closed the menu.
 
 ## 3. Manual Peer Testing
 Manual user testing was conducted together with a fellow KBTU Information Systems student on both desktop (`1280px`) and mobile (`375px`) viewports:
-- **Tasks Tested:** Switching between Kazakh, Russian, and English; filtering projects (`Python / Data`, `Full-Stack`); toggling Dark theme; opening external GitHub/LinkedIn/Telegram links; checking mobile menu drawer ergonomics.
+- **Tasks tested:** Switching languages, toggling the theme, opening public contact links and checking the mobile menu.
 - **Peer Feedback & Resolution:** The tester confirmed smooth layout transitions and natural Kazakh/Russian terminology, noting only that external links should reliably open in a new tab without losing portfolio state (`target="_blank"` with `rel="noopener noreferrer"` verified).
 - A peer opened the published portfolio on an iPhone and found it easy to use. All the controls they tried responded to taps. They reported no difficulties during this check.
 
