@@ -1,4 +1,4 @@
 URL: https://ynproject.freepage.cc/
 Commit: v1.0
 Test credentials: not required
-Known limitations:
+Known limitations: The LinkedIn profile displayed a registration page in a signed-out browser.
