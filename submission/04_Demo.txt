@@ -1,4 +1,4 @@
-URL: https://
+URL: https://ynproject.freepage.cc/
 Commit: v1.0
-Test credentials: see submission form / not required
+Test credentials: not required
 Known limitations:
