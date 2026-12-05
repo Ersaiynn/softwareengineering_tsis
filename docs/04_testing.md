@@ -12,6 +12,7 @@ Every acceptance criterion (`AC-01` through `AC-08`) defined in `docs/requiremen
 Manual user testing was conducted together with a fellow KBTU Information Systems student on both desktop (`1280px`) and mobile (`375px`) viewports:
 - **Tasks Tested:** Switching between Kazakh, Russian, and English; filtering projects (`Python / Data`, `Full-Stack`); toggling Dark theme; opening external GitHub/LinkedIn/Telegram links; checking mobile menu drawer ergonomics.
 - **Peer Feedback & Resolution:** The tester confirmed smooth layout transitions and natural Kazakh/Russian terminology, noting only that external links should reliably open in a new tab without losing portfolio state (`target="_blank"` with `rel="noopener noreferrer"` verified).
+- A peer opened the published portfolio on an iPhone and found it easy to use. All the controls they tried responded to taps. They reported no difficulties during this check.
 
 ## 4. Security & Dependability Review
 - **Transport Security:** All external fonts, profile links, and the hosted InfinityFree URL use `https://` exclusively with zero mixed-content warnings.
