@@ -1,17 +1,13 @@
 {
-  "student_id": "",
-  "full_name": "",
-  "group": "",
-  "site_url": "https://",
-  "repo_url": "https://github.com/",
+  "student_id": "24B031920",
+  "full_name": "Yersaiyn Narbay",
+  "group": "24BD",
+  "site_url": "https://ynproject.freepage.cc/",
+  "repo_url": "https://github.com/Ersaiynn/tsis01-24B031920",
   "release_tag": "v1.0",
-  "vibe_platform": "",
-  "vibe_project_url": "",
-  "languages": [
-    "kk",
-    "ru",
-    "en"
-  ],
+  "vibe_platform": "Bolt.new",
+  "vibe_project_url": "https://bolt.new/~/sb1-uikwzdja",
+  "languages": ["kk", "ru", "en"],
   "has_auth": false,
   "known_limitations": []
 }
